@@ -1,9 +1,7 @@
-import Terminal from './Terminal'
-
 const stats = [
     { num: '4+', label: 'projects shipped' },
     { num: '2+', label: 'years coding' },
-    { num: '∞', label: 'coffees consumed' },
+    { num: 'Arch', label: 'linux btw' },
     { num: '1st', label: 'preference: backend' },
 ]
 
@@ -14,16 +12,18 @@ export default function About() {
                 <div className="section-label">About</div>
                 <h2 className="section-title">Who I am</h2>
 
-                <div className="about-grid">
+                <div className="about-layout">
                     {/* Bio Card */}
                     <div className="about-card">
                         <div className="about-card-name">Vineet</div>
                         <div className="about-card-role">// backend engineer</div>
                         <p className="about-card-bio">
-                            I build APIs that hold up under load and don't break at 2am.
-                            My stack is Java + Spring Boot, and I care about architecture,
-                            not just making things work. I also tinker with AI integrations
-                            and enjoy working on side projects that solve real problems.
+                            I specialise in building backend systems that are clean, scalable,
+                            and actually maintainable. Java and Spring Boot are my tools of choice —
+                            I care about architecture and reliability, not just shipping features.
+                            Outside of coding, I spend time automating repetitive workflows to
+                            eliminate grunt work entirely. I run Arch Linux as my daily driver,
+                            which means I've broken my system enough times to learn how it really works.
                         </p>
                         <div className="about-stats">
                             {stats.map(s => (
@@ -35,8 +35,24 @@ export default function About() {
                         </div>
                     </div>
 
-                    {/* Terminal */}
-                    <Terminal />
+                    {/* Pixel Tux Panel */}
+                    <div className="about-ascii-panel">
+                        <img
+                            src="/tux.png"
+                            alt="Tux — Linux mascot"
+                            className="about-tux-img"
+                        />
+                        <div className="about-ascii-badge">
+                            <img
+                                src="https://cdn.simpleicons.org/archlinux/1793d1"
+                                alt="Arch Linux"
+                                width={15}
+                                height={15}
+                            />
+                            <span>btw i use arch</span>
+                        </div>
+                        <div className="about-ascii-label">vineet@archlinux</div>
+                    </div>
                 </div>
             </div>
         </section>

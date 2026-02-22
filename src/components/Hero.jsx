@@ -51,6 +51,7 @@ export default function Hero() {
                         Resume ↗
                     </a>
                 </div>
+                <div className="hero-arch">btw i use arch <span>🐧</span></div>
             </div>
         </section>
     )
