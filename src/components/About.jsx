@@ -1,3 +1,14 @@
+const WHOAMI_ROWS = [
+    { label: 'user', value: 'vineet', color: 'green' },
+    { label: 'role', value: 'backend engineer', color: 'amber' },
+    { label: 'os', value: 'Arch Linux x86_64', color: '' },
+    { label: 'shell', value: 'zsh 5.9', color: '' },
+    { label: 'editor', value: 'vs code + neovim', color: '' },
+    { label: 'lang', value: 'Java · Spring Boot · SQL', color: '' },
+    { label: 'focus', value: 'backend · APIs · systems', color: '' },
+    { label: 'uptime', value: '2+ years coding', color: 'dim' },
+]
+
 const stats = [
     { num: '4+', label: 'projects shipped' },
     { num: '2+', label: 'years coding' },
@@ -35,23 +46,51 @@ export default function About() {
                         </div>
                     </div>
 
-                    {/* Pixel Tux Panel */}
-                    <div className="about-ascii-panel">
-                        <img
-                            src="/tux.png"
-                            alt="Tux — Linux mascot"
-                            className="about-tux-img"
-                        />
-                        <div className="about-ascii-badge">
-                            <img
-                                src="https://cdn.simpleicons.org/archlinux/1793d1"
-                                alt="Arch Linux"
-                                width={15}
-                                height={15}
-                            />
-                            <span>btw i use arch</span>
+                    {/* Neofetch-style whoami terminal box */}
+                    <div className="whoami-panel">
+                        <div className="whoami-titlebar">
+                            <div className="whoami-dot close" />
+                            <div className="whoami-dot min" />
+                            <div className="whoami-dot max" />
+                            <span className="whoami-titlebar-text">vineet@archlinux — zsh</span>
                         </div>
-                        <div className="about-ascii-label">vineet@archlinux</div>
+
+                        <div className="whoami-body">
+                            {/* prompt line */}
+                            <div className="whoami-cmd-line">
+                                <span className="whoami-prompt">›</span>
+                                <span className="whoami-cmd"> whoami</span>
+                            </div>
+
+                            {/* ascii art logo area */}
+                            <pre className="whoami-ascii">{`  ██╗   ██╗
+  ██║   ██║
+  ╚██╗ ██╔╝
+   ╚████╔╝ 
+    ╚═══╝  `}</pre>
+
+                            <div className="whoami-header-line">
+                                <span className="whoami-hl-user">vineet</span>
+                                <span className="whoami-hl-at">@</span>
+                                <span className="whoami-hl-host">archlinux</span>
+                            </div>
+                            <div className="whoami-separator">{'─'.repeat(24)}</div>
+
+                            {WHOAMI_ROWS.map(r => (
+                                <div className="whoami-row" key={r.label}>
+                                    <span className="whoami-key">{r.label}</span>
+                                    <span className="whoami-colon">: </span>
+                                    <span className={`whoami-val ${r.color}`}>{r.value}</span>
+                                </div>
+                            ))}
+
+                            <div className="whoami-separator" style={{ marginTop: 12 }}>{'─'.repeat(24)}</div>
+                            <div className="whoami-palette">
+                                {['#ff5f57', '#febc2e', '#28c840', '#1793d1', '#e8a048', '#4ec994', '#e8e4df', '#888480'].map(c => (
+                                    <span key={c} className="whoami-color-dot" style={{ background: c }} />
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

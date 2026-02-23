@@ -361,41 +361,150 @@ section {
   flex: 1;
 }
 
-.about-ascii-panel {
-  background: #080d08;
-  border: 1px solid rgba(78, 201, 148, 0.18);
+/* ===== WHOAMI PANEL ===== */
+.whoami-panel {
+  background: #0b0d0b;
+  border: 1px solid rgba(78, 201, 148, 0.2);
   border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--mono);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 28px 20px;
 }
 
-.about-tux-img {
-  width: 200px;
-  height: 200px;
-  object-fit: contain;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 0 18px rgba(78, 201, 148, 0.25));
-}
-
-.about-ascii-badge {
+.whoami-titlebar {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--green);
-  opacity: 0.75;
+  padding: 9px 14px;
+  background: #111411;
+  border-bottom: 1px solid rgba(78, 201, 148, 0.1);
 }
 
-.about-ascii-label {
-  font-family: var(--mono);
+.whoami-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.whoami-dot.close {
+  background: #ff5f57;
+}
+
+.whoami-dot.min {
+  background: #febc2e;
+}
+
+.whoami-dot.max {
+  background: #28c840;
+}
+
+.whoami-titlebar-text {
+  margin-left: 4px;
   font-size: 0.68rem;
-  color: rgba(78, 201, 148, 0.4);
-  letter-spacing: 0.12em;
+  color: rgba(78, 201, 148, 0.45);
+  letter-spacing: 0.03em;
+}
+
+.whoami-body {
+  flex: 1;
+  padding: 14px 18px 16px;
+  overflow-y: auto;
+}
+
+.whoami-cmd-line {
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+.whoami-prompt {
+  color: var(--amber);
+  margin-right: 6px;
+  user-select: none;
+}
+
+.whoami-cmd {
+  color: var(--text);
+}
+
+.whoami-ascii {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: rgba(78, 201, 148, 0.7);
+  margin-bottom: 10px;
+  white-space: pre;
+  user-select: none;
+}
+
+.whoami-header-line {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.whoami-hl-user {
+  color: var(--green);
+}
+
+.whoami-hl-at {
+  color: var(--text-muted);
+}
+
+.whoami-hl-host {
+  color: var(--green);
+}
+
+.whoami-separator {
+  font-size: 0.72rem;
+  color: rgba(78, 201, 148, 0.25);
+  margin-bottom: 8px;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.whoami-row {
+  display: flex;
+  font-size: 0.77rem;
+  line-height: 1.7;
+}
+
+.whoami-key {
+  color: var(--green);
+  min-width: 54px;
+  font-weight: 600;
+}
+
+.whoami-colon {
+  color: var(--text-dim);
+}
+
+.whoami-val {
+  color: var(--text-muted);
+}
+
+.whoami-val.green {
+  color: var(--green);
+}
+
+.whoami-val.amber {
+  color: var(--amber);
+}
+
+.whoami-val.dim {
+  color: var(--text-dim);
+}
+
+.whoami-palette {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.whoami-color-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
 }
 
 .about-stats {
@@ -973,9 +1082,10 @@ section {
     grid-template-columns: 1fr;
   }
 
-  .about-ascii-panel {
+  .whoami-panel {
     display: none;
   }
+
 
   .about-stats {
     grid-template-columns: 1fr 1fr;
